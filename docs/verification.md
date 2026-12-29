@@ -1,6 +1,6 @@
 # Verification
 
-Everything here was run on 2026-12-29 on one Windows 11 computer with Docker Desktop. GitHub Actions has not run yet.
+Everything here was run on 2026-12-29 on one Windows 11 computer with Docker Desktop. On the same day all three GitHub Actions jobs (`python`, `web` and `smoke`) passed for commit `e1587ca`.
 
 ## Features
 
@@ -51,8 +51,9 @@ All runs use `gemini-3.5-flash-lite`. The saved answers are in `evaluation/resul
 | Second | 10 unseen | 10 | 3 | 1 | 1 | 5 |
 | Second | 10 known | 10 | 6 | 0 | 0 | 4 |
 | Current | 8 unseen | 8 | 8 | 0 | 0 | 0 |
+| Current | 17 known | 17 | 15 | 1 | 1 | 0 |
 
-The test of the current version is still running. The tests of the first two were stopped early, after 12 of 36 and 20 of 42 planned runs, because a fault had been found. No result was removed.
+The test of the current version stopped at the free limit of the AI, after 25 of 46 planned runs. It can be continued. The tests of the first two were stopped early, after 12 of 36 and 20 of 42 planned runs, because a fault had been found. No result was removed.
 
 What went wrong, and what was changed:
 
@@ -62,6 +63,8 @@ What went wrong, and what was changed:
 | SIM-48D3, first version | Suspected the expired certificate but stayed unsure | The same, and one more round if only a second source is missing |
 | SIM-98F0, second version | Confidently blamed a change although the start was not recorded | No sure cause without a record of how the incident began |
 | SIM-1FD4, second version | Unsure about a full disk | None. It is tested again as a known incident |
+| SIM-E62D, current version | Confidently blamed a deployment although a dependency was not recorded at the start. Correct in the first version | None yet |
+| SIM-2C41, current version | Named the right change but stayed unsure | None yet |
 | 9 runs, second version | Did not finish. The AI service refused 85 of 157 requests | Up to seven more attempts, which do not count towards the limits |
 
 A second AI assistant scored 23 of these runs from the saved answers and agreed with every score. It also found four faults in the code, which are fixed.
@@ -71,6 +74,6 @@ A second AI assistant scored 23 of these runs from the saved answers and agreed 
 ## Known limits
 
 - Gemini's free plan limits requests per day. An investigation needs 4 to 6, or more when Google is overloaded.
-- The AI can be wrong even when every check passes. This happened twice in the accuracy test.
+- The AI can be wrong even when every check passes. This happened three times in the accuracy test.
 - One worker runs one investigation at a time.
 - The recovery action is a small simulation of one setting.

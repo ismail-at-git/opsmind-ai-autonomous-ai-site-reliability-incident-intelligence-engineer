@@ -26,15 +26,16 @@ Measured on 2026-12-29 with the free model `gemini-3.5-flash-lite`, on synthetic
 | First | 9 unseen | 9 | 7 | 1 | 1 | 0 |
 | Second | 10 unseen | 10 | 3 | 1 | 1 | 5 |
 | **Current** | 8 unseen | 8 | **8** | 0 | 0 | 0 |
+| **Current** | 17 known | 17 | **15** | 1 | 1 | 0 |
 
-"Unseen" means that the incidents were written before that version ran on them. Each version was improved with the mistakes of the one before. **The test of the current version is still running:** 46 runs are planned.
+"Unseen" means that the incidents were written before that version ran on them. "Known" ones were already used to improve the app. Each version was improved with the mistakes of the one before. The test of the current version stopped at the free limit of the AI, after 25 of 46 planned runs. The [full report](evaluation/results/gemini-3.5-flash-lite.final.md) lists every incident.
 
 Read these numbers with care:
 
 - **They are few.** Even without a mistake in 8 runs, the real share of correct answers could be as low as about 70%.
 - **They are synthetic.** They say nothing certain about real incidents, which are messier.
 - **The free AI service is often overloaded.** It refused more than half of the requests during the test. The app tries again, so a run usually takes 1 to 4 minutes.
-- **It can be confidently wrong.** That is why a person approves every change.
+- **It can be confidently wrong.** The current version once blamed a deployment although monitoring data was missing and the cause could not be known. That is why a person approves every change.
 
 [Verification](docs/verification.md) lists the mistakes. [Evaluation](docs/evaluation.md) explains the scoring and how to repeat it.
 

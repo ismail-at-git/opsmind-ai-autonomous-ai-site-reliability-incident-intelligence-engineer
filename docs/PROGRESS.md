@@ -1,12 +1,12 @@
 # Progress
 
 **Finished:** all eight phases, on 2026-12-29
-**Open:** the first run of GitHub Actions, and a live test with Claude
+**Open:** a live test with Claude
 
 | Phase | Scope | State |
 |---|---|---|
 | 0 | Discovery and plan | Done |
-| 1 | Walking skeleton: database, health API, web shell, CI | Verified locally; CI has not run on GitHub |
+| 1 | Walking skeleton: database, health API, web shell, CI | Verified locally and on GitHub Actions |
 | 2 | Identity, tenant isolation, incidents, durable jobs | Verified locally |
 | 3 | Simulated data and MCP evidence tools | Verified locally |
 | 4 | Document retrieval and model providers | Verified locally and live with Gemini |

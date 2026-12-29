@@ -20,7 +20,7 @@ The React page is built inside Docker and served by the API from the same addres
 
 ## Limits
 
-- The workflow has been checked by running the same commands locally. It has not run on GitHub yet.
+- The workflow passed on GitHub on 2026-12-29, on its first run.
 - `/docs` loads its scripts from a public CDN, so it needs internet access.
 
 ## Interview questions
