@@ -1,6 +1,6 @@
 # ADR 0002: Run the API and worker in Linux containers on Windows
 
-- **Status:** accepted, not yet verified in a container
+- **Status:** accepted; verified for the API, not yet for the worker
 - **Date:** 2026-12-29
 
 ## Context

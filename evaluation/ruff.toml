@@ -1,0 +1,5 @@
+# Long data lines, and assert in its tests.
+extend = "../pyproject.toml"
+
+[lint]
+extend-ignore = ["E501", "S101"]

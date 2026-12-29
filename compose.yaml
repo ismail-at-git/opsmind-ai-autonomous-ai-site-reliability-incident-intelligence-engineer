@@ -1,0 +1,141 @@
+name: opsmind
+
+x-hardened: &hardened
+  build:
+    context: .
+    dockerfile: deploy/Dockerfile
+    target: runtime
+  image: opsmind-app:local
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+# The worker image adds the document search libraries.
+x-worker: &worker
+  <<: *hardened
+  build:
+    context: .
+    dockerfile: deploy/Dockerfile
+    target: worker
+  image: opsmind-worker:local
+  volumes: ["models:/models:ro"]
+
+services:
+  db:
+    build: deploy/postgres
+    image: opsmind-db:local
+    environment:
+      POSTGRES_DB: opsmind
+      POSTGRES_PASSWORD: ${OPSMIND_DB_SUPERUSER_PASSWORD:?run python -m opsmind init-env}
+    volumes: [db-data:/var/lib/postgresql/data]
+    networks: [database]
+    healthcheck:
+      # TCP, because the temporary first-run server only listens on a socket.
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, opsmind]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Creates database roles. The only service besides db that knows the superuser password.
+  db-setup:
+    image: opsmind-db:local
+    build: deploy/postgres
+    entrypoint: [psql, -v, ON_ERROR_STOP=1, -q, -f, /opt/opsmind/setup.sql]
+    user: postgres
+    tmpfs: [/var/lib/postgresql/data] # otherwise the image creates an unused volume
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: opsmind
+      PGPASSWORD: ${OPSMIND_DB_SUPERUSER_PASSWORD}
+      OPSMIND_DB_OWNER_PASSWORD: ${OPSMIND_DB_OWNER_PASSWORD:?run python -m opsmind init-env}
+      OPSMIND_DB_APP_PASSWORD: ${OPSMIND_DB_APP_PASSWORD:?run python -m opsmind init-env}
+      OPSMIND_DB_WORKER_PASSWORD: ${OPSMIND_DB_WORKER_PASSWORD:?run python -m opsmind init-env}
+      OPSMIND_DB_READER_PASSWORD: ${OPSMIND_DB_READER_PASSWORD:?run python -m opsmind init-env}
+    networks: [database]
+    depends_on:
+      db: {condition: service_healthy}
+
+  migrate:
+    <<: *hardened
+    command: [migrate]
+    environment:
+      OPSMIND_MIGRATION_DATABASE_URL: postgresql+psycopg://opsmind_owner:${OPSMIND_DB_OWNER_PASSWORD}@db:5432/opsmind
+    networks: [database]
+    depends_on:
+      db-setup: {condition: service_completed_successfully}
+
+  # Setup commands: docker compose run --rm admin create-user ...
+  admin:
+    <<: *worker
+    profiles: [tools]
+    environment:
+      OPSMIND_MIGRATION_DATABASE_URL: postgresql+psycopg://opsmind_owner:${OPSMIND_DB_OWNER_PASSWORD}@db:5432/opsmind
+    networks: [database]
+
+  # Downloads the document search models: docker compose run --rm models
+  # It is the only service that may change them. It has no access to the database.
+  models:
+    <<: *worker
+    profiles: [tools]
+    command: [fetch-models]
+    environment: {HF_HUB_OFFLINE: "0", HF_HOME: /tmp/huggingface}
+    volumes: ["models:/models"]
+    networks: [internet]
+
+  worker:
+    <<: *worker
+    command: [worker]
+    restart: on-failure
+    stop_grace_period: 15s
+    environment:
+      OPSMIND_LOG_LEVEL: ${OPSMIND_LOG_LEVEL:-INFO}
+      OPSMIND_WORKER_LEASE_SECONDS: ${OPSMIND_WORKER_LEASE_SECONDS:-30}
+      OPSMIND_WORKER_DATABASE_URL: postgresql+psycopg://opsmind_worker:${OPSMIND_DB_WORKER_PASSWORD}@db:5432/opsmind
+      OPSMIND_READER_DATABASE_URL: postgresql+psycopg://opsmind_reader:${OPSMIND_DB_READER_PASSWORD}@db:5432/opsmind
+      LANGSMITH_TRACING: "false" # nothing is sent to a tracing service
+      # Only the worker receives the keys.
+      OPSMIND_AI_PROVIDER: ${OPSMIND_AI_PROVIDER:-}
+      OPSMIND_AI_MODEL: ${OPSMIND_AI_MODEL:-}
+      OPSMIND_GEMINI_API_KEY: ${OPSMIND_GEMINI_API_KEY:-}
+      OPSMIND_CLAUDE_API_KEY: ${OPSMIND_CLAUDE_API_KEY:-}
+    networks: [database, internet] # internet: only for the AI provider
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  api:
+    <<: *hardened
+    environment:
+      OPSMIND_ENV: ${OPSMIND_ENV:-local}
+      OPSMIND_LOG_LEVEL: ${OPSMIND_LOG_LEVEL:-INFO}
+      OPSMIND_API_HOST: 0.0.0.0 # inside the container only
+      OPSMIND_DATABASE_URL: postgresql+psycopg://opsmind_app:${OPSMIND_DB_APP_PASSWORD}@db:5432/opsmind
+      # For the status page: which AI is chosen and whether a key exists, not the key.
+      OPSMIND_AI_PROVIDER: ${OPSMIND_AI_PROVIDER:-}
+      OPSMIND_AI_MODEL: ${OPSMIND_AI_MODEL:-}
+      OPSMIND_GEMINI_KEY_PRESENT: ${OPSMIND_GEMINI_API_KEY:+true}
+      OPSMIND_CLAUDE_KEY_PRESENT: ${OPSMIND_CLAUDE_API_KEY:+true}
+      OPSMIND_AI_INPUT_PRICE: ${OPSMIND_AI_INPUT_PRICE:-}
+      OPSMIND_AI_OUTPUT_PRICE: ${OPSMIND_AI_OUTPUT_PRICE:-}
+      OPSMIND_AI_PRICE_VERSION: ${OPSMIND_AI_PRICE_VERSION:-}
+    ports: ["127.0.0.1:${OPSMIND_PORT:-8000}:8000"]
+    networks: [database, web]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      # Liveness only: restarting the API would not repair a database outage.
+      test: [CMD, /app/.venv/bin/python, -c, "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/api/v1/health/live', timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+
+networks:
+  database:
+    internal: true # no route to or from the host or internet
+  web:
+  internet:
+
+volumes:
+  db-data:
+  models:

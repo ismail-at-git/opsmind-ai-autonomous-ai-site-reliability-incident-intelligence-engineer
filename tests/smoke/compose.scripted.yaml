@@ -1,0 +1,7 @@
+# The worker answers from a script, so the browser test costs nothing and gives the same result.
+services:
+  worker:
+    entrypoint: [/app/.venv/bin/python, /tests/smoke/scripted_worker.py]
+    command: []
+    environment: {PYTHONDONTWRITEBYTECODE: "1"}
+    volumes: ["./tests:/tests:ro"]

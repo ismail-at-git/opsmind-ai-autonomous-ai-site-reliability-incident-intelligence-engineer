@@ -111,5 +111,4 @@ def run_checks(run: Runner = run_command, env_file: Path | None = Path(".env")) 
             "included with Docker Desktop",
             run,
         ),
-        check_command("Node.js", ["node", "--version"], "install Node.js 24 LTS", run),
     ]

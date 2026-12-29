@@ -1,0 +1,5 @@
+# Reuses the downloaded search models. External volumes survive `down -v`.
+volumes:
+  models:
+    name: opsmind_models
+    external: true

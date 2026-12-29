@@ -1,0 +1,84 @@
+# Disposable test stack. It has its own project name and keeps its data in memory,
+# so it cannot touch the development database.
+name: opsmind-test
+
+services:
+  db:
+    build: deploy/postgres
+    environment:
+      POSTGRES_DB: opsmind
+      # Throwaway values for a database with no port that disappears after the run.
+      POSTGRES_PASSWORD: test-superuser
+    tmpfs: [/var/lib/postgresql/data]
+    networks: [database]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, opsmind]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  db-setup:
+    build: deploy/postgres
+    # Twice, to prove that repeating it is safe.
+    entrypoint: [psql, -v, ON_ERROR_STOP=1, -q, -f, /opt/opsmind/setup.sql, -f, /opt/opsmind/setup.sql]
+    user: postgres
+    tmpfs: [/var/lib/postgresql/data]
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: opsmind
+      PGPASSWORD: test-superuser
+      OPSMIND_DB_OWNER_PASSWORD: test-owner
+      OPSMIND_DB_APP_PASSWORD: test-app
+      OPSMIND_DB_WORKER_PASSWORD: test-worker
+      OPSMIND_DB_READER_PASSWORD: test-reader
+    networks: [database]
+    depends_on:
+      db: {condition: service_healthy}
+
+  tests:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: test
+    environment:
+      TEST_OWNER_URL: postgresql+psycopg://opsmind_owner:test-owner@db:5432/opsmind
+      TEST_APP_URL: postgresql+psycopg://opsmind_app:test-app@db:5432/opsmind
+      TEST_WORKER_URL: postgresql+psycopg://opsmind_worker:test-worker@db:5432/opsmind
+      TEST_READER_URL: postgresql+psycopg://opsmind_reader:test-reader@db:5432/opsmind
+    networks: [database]
+    depends_on:
+      db-setup: {condition: service_completed_successfully}
+
+  # Real document search models. Run `docker compose run --rm models` once before this.
+  models:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: test-ai
+    profiles: [models]
+    environment:
+      TEST_OWNER_URL: postgresql+psycopg://opsmind_owner:test-owner@db:5432/opsmind
+      TEST_APP_URL: postgresql+psycopg://opsmind_app:test-app@db:5432/opsmind
+      TEST_WORKER_URL: postgresql+psycopg://opsmind_worker:test-worker@db:5432/opsmind
+      TEST_READER_URL: postgresql+psycopg://opsmind_reader:test-reader@db:5432/opsmind
+    volumes: ["models:/models:ro"]
+    networks: [database]
+    depends_on:
+      db-setup: {condition: service_completed_successfully}
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: web-check
+    network_mode: none
+
+networks:
+  database:
+    internal: true
+
+volumes:
+  models:
+    name: opsmind_models
+    external: true

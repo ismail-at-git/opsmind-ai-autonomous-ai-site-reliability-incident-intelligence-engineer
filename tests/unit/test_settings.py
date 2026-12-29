@@ -67,3 +67,20 @@ def test_settings_cannot_be_changed_after_loading() -> None:
 
     with pytest.raises(ValidationError):
         settings.env = Environment.SHARED  # type: ignore[misc]
+
+
+def test_ai_status_never_contains_the_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    from opsmind.api.capabilities import ai_status
+
+    monkeypatch.setenv("OPSMIND_AI_PROVIDER", "gemini")
+    monkeypatch.setenv("OPSMIND_AI_MODEL", "")
+    monkeypatch.setenv("OPSMIND_GEMINI_API_KEY", "very-secret")
+    monkeypatch.setenv("OPSMIND_GEMINI_KEY_PRESENT", "true")
+    status = ai_status(load_settings(None))
+
+    assert (status.provider, status.model) == ("gemini", "gemini-3.5-flash-lite")
+    assert status.key_present
+    assert "very-secret" not in status.model_dump_json()
+
+    monkeypatch.setenv("OPSMIND_AI_PROVIDER", "claude")
+    assert not ai_status(load_settings(None)).key_present

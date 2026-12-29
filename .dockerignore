@@ -1,0 +1,17 @@
+# Allow only what the image needs, so .env can never be copied in.
+*
+!pyproject.toml
+!uv.lock
+!.python-version
+!README.md
+!src
+!migrations
+!tests
+# The snapshots only: the generator knows the causes and stays out of the image.
+!fixtures/snapshots
+!fixtures/runbooks
+!docs/schemas
+!web
+web/node_modules
+web/dist
+**/__pycache__

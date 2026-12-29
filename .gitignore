@@ -27,3 +27,10 @@ test-results/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Database backups contain password hashes.
+*.dump
+backup/
+
+# Progress output of the accuracy test. The results themselves are kept.
+evaluation/results/*.log

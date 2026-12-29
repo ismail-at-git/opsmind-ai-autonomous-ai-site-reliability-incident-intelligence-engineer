@@ -1,0 +1,2430 @@
+{
+ "$defs": {
+  "ActionRecord": {
+   "description": "The proposal and everything that happened to it, for the report and the screens.",
+   "properties": {
+    "id": {
+     "format": "uuid",
+     "title": "Id",
+     "type": "string"
+    },
+    "run_id": {
+     "format": "uuid",
+     "title": "Run Id",
+     "type": "string"
+    },
+    "incident_id": {
+     "format": "uuid",
+     "title": "Incident Id",
+     "type": "string"
+    },
+    "incident": {
+     "title": "Incident",
+     "type": "string"
+    },
+    "version": {
+     "title": "Version",
+     "type": "integer"
+    },
+    "digest": {
+     "title": "Digest",
+     "type": "string"
+    },
+    "proposal": {
+     "$ref": "#/$defs/ProposalBody"
+    },
+    "requested_by": {
+     "title": "Requested By",
+     "type": "string"
+    },
+    "created_at": {
+     "format": "date-time",
+     "title": "Created At",
+     "type": "string"
+    },
+    "expires_at": {
+     "format": "date-time",
+     "title": "Expires At",
+     "type": "string"
+    },
+    "expired": {
+     "title": "Expired",
+     "type": "boolean"
+    },
+    "waiting": {
+     "title": "Waiting",
+     "type": "boolean"
+    },
+    "decision": {
+     "anyOf": [
+      {
+       "enum": [
+        "approved",
+        "rejected"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Decision"
+    },
+    "comment": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Comment"
+    },
+    "decided_by": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Decided By"
+    },
+    "decided_at": {
+     "anyOf": [
+      {
+       "format": "date-time",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Decided At"
+    },
+    "outcome": {
+     "anyOf": [
+      {
+       "enum": [
+        "applied",
+        "not_applied"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Outcome"
+    },
+    "reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Reason"
+    },
+    "measured": {
+     "anyOf": [
+      {
+       "items": {
+        "$ref": "#/$defs/Measured"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Measured"
+    },
+    "recovery": {
+     "enum": [
+      "not_attempted",
+      "observed_improvement",
+      "no_improvement",
+      "unknown"
+     ],
+     "title": "Recovery",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "run_id",
+    "incident_id",
+    "incident",
+    "version",
+    "digest",
+    "proposal",
+    "requested_by",
+    "created_at",
+    "expires_at",
+    "expired",
+    "waiting",
+    "decision",
+    "comment",
+    "decided_by",
+    "decided_at",
+    "outcome",
+    "reason",
+    "measured",
+    "recovery"
+   ],
+   "title": "ActionRecord",
+   "type": "object"
+  },
+  "ActionResult": {
+   "description": "The proposed simulated change and what became of it.",
+   "properties": {
+    "proposal_id": {
+     "format": "uuid",
+     "title": "Proposal Id",
+     "type": "string"
+    },
+    "digest": {
+     "title": "Digest",
+     "type": "string"
+    },
+    "service": {
+     "title": "Service",
+     "type": "string"
+    },
+    "setting": {
+     "title": "Setting",
+     "type": "string"
+    },
+    "current_value": {
+     "title": "Current Value",
+     "type": "string"
+    },
+    "new_value": {
+     "title": "New Value",
+     "type": "string"
+    },
+    "decision": {
+     "anyOf": [
+      {
+       "enum": [
+        "approved",
+        "rejected"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Decision"
+    },
+    "decided_at": {
+     "anyOf": [
+      {
+       "format": "date-time",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Decided At"
+    },
+    "outcome": {
+     "anyOf": [
+      {
+       "enum": [
+        "applied",
+        "not_applied"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Outcome"
+    },
+    "reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Reason"
+    },
+    "measured": {
+     "anyOf": [
+      {
+       "items": {
+        "$ref": "#/$defs/Measured"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Measured"
+    }
+   },
+   "required": [
+    "proposal_id",
+    "digest",
+    "service",
+    "setting",
+    "current_value",
+    "new_value",
+    "decision",
+    "decided_at",
+    "outcome",
+    "reason",
+    "measured"
+   ],
+   "title": "ActionResult",
+   "type": "object"
+  },
+  "Candidate": {
+   "description": "How one passage did at each stage. Scores order results; they are not probabilities.",
+   "properties": {
+    "passage_id": {
+     "format": "uuid",
+     "title": "Passage Id",
+     "type": "string"
+    },
+    "dense_rank": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Dense Rank"
+    },
+    "lexical_rank": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Lexical Rank"
+    },
+    "fused_rank": {
+     "title": "Fused Rank",
+     "type": "integer"
+    },
+    "rerank_score": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Rerank Score"
+    },
+    "exact_identifier": {
+     "default": false,
+     "title": "Exact Identifier",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "passage_id",
+    "fused_rank"
+   ],
+   "title": "Candidate",
+   "type": "object"
+  },
+  "Change": {
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "service": {
+     "title": "Service",
+     "type": "string"
+    },
+    "change_type": {
+     "title": "Change Type",
+     "type": "string"
+    },
+    "revision": {
+     "title": "Revision",
+     "type": "string"
+    },
+    "started_at": {
+     "format": "date-time",
+     "title": "Started At",
+     "type": "string"
+    },
+    "finished_at": {
+     "format": "date-time",
+     "title": "Finished At",
+     "type": "string"
+    },
+    "summary": {
+     "title": "Summary",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "service",
+    "change_type",
+    "revision",
+    "started_at",
+    "finished_at",
+    "summary"
+   ],
+   "title": "Change",
+   "type": "object"
+  },
+  "ChangeDiff": {
+   "properties": {
+    "kind": {
+     "const": "change_diff",
+     "default": "change_diff",
+     "title": "Kind",
+     "type": "string"
+    },
+    "change": {
+     "$ref": "#/$defs/Change"
+    },
+    "entries": {
+     "items": {
+      "$ref": "#/$defs/DiffEntry"
+     },
+     "title": "Entries",
+     "type": "array"
+    }
+   },
+   "required": [
+    "change",
+    "entries"
+   ],
+   "title": "ChangeDiff",
+   "type": "object"
+  },
+  "Changes": {
+   "properties": {
+    "kind": {
+     "const": "changes",
+     "default": "changes",
+     "title": "Kind",
+     "type": "string"
+    },
+    "changes": {
+     "items": {
+      "$ref": "#/$defs/Change"
+     },
+     "title": "Changes",
+     "type": "array"
+    }
+   },
+   "required": [
+    "changes"
+   ],
+   "title": "Changes",
+   "type": "object"
+  },
+  "Claim": {
+   "properties": {
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "statement": {
+     "title": "Statement",
+     "type": "string"
+    },
+    "evidence": {
+     "title": "Evidence",
+     "type": "string"
+    },
+    "quote": {
+     "title": "Quote",
+     "type": "string"
+    },
+    "relation": {
+     "enum": [
+      "supports",
+      "contradicts"
+     ],
+     "title": "Relation",
+     "type": "string"
+    },
+    "problems": {
+     "description": "Why the claim is not used. Empty if it holds.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Problems",
+     "type": "array"
+    },
+    "review": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "The reviewer's verdict. An opinion, not a check.",
+     "title": "Review"
+    },
+    "review_reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Review Reason"
+    }
+   },
+   "required": [
+    "label",
+    "statement",
+    "evidence",
+    "quote",
+    "relation",
+    "problems",
+    "review"
+   ],
+   "title": "Claim",
+   "type": "object"
+  },
+  "Comparison": {
+   "properties": {
+    "kind": {
+     "const": "comparison",
+     "default": "comparison",
+     "title": "Kind",
+     "type": "string"
+    },
+    "metric": {
+     "enum": [
+      "request_rate",
+      "error_rate",
+      "latency_p95",
+      "cpu_utilization",
+      "db_pool_in_use",
+      "db_pool_wait_p95"
+     ],
+     "title": "Metric",
+     "type": "string"
+    },
+    "unit": {
+     "title": "Unit",
+     "type": "string"
+    },
+    "baseline": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/WindowStatistics"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "incident": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/WindowStatistics"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "median_ratio": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Median Ratio"
+    }
+   },
+   "required": [
+    "metric",
+    "unit",
+    "baseline",
+    "incident",
+    "median_ratio"
+   ],
+   "title": "Comparison",
+   "type": "object"
+  },
+  "Confidence": {
+   "description": "A rubric applied by code. It is not a probability and the model does not choose it.",
+   "enum": [
+    "insufficient",
+    "tentative",
+    "supported_probable"
+   ],
+   "title": "Confidence",
+   "type": "string"
+  },
+  "Diagnosis": {
+   "enum": [
+    "probable_cause",
+    "inconclusive"
+   ],
+   "title": "Diagnosis",
+   "type": "string"
+  },
+  "DiffEntry": {
+   "properties": {
+    "key": {
+     "title": "Key",
+     "type": "string"
+    },
+    "before": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Before"
+    },
+    "after": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "After"
+    }
+   },
+   "required": [
+    "key",
+    "before",
+    "after"
+   ],
+   "title": "DiffEntry",
+   "type": "object"
+  },
+  "Episode": {
+   "description": "What a person concluded about an earlier incident. It proves nothing about this one.",
+   "properties": {
+    "id": {
+     "format": "uuid",
+     "title": "Id",
+     "type": "string"
+    },
+    "run_id": {
+     "format": "uuid",
+     "title": "Run Id",
+     "type": "string"
+    },
+    "report_version": {
+     "title": "Report Version",
+     "type": "integer"
+    },
+    "service": {
+     "title": "Service",
+     "type": "string"
+    },
+    "as_of": {
+     "format": "date-time",
+     "title": "As Of",
+     "type": "string"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "symptoms": {
+     "title": "Symptoms",
+     "type": "string"
+    },
+    "cause": {
+     "title": "Cause",
+     "type": "string"
+    },
+    "outcome": {
+     "title": "Outcome",
+     "type": "string"
+    },
+    "caveats": {
+     "title": "Caveats",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "run_id",
+    "report_version",
+    "service",
+    "as_of",
+    "title",
+    "symptoms",
+    "cause",
+    "outcome",
+    "caveats"
+   ],
+   "title": "Episode",
+   "type": "object"
+  },
+  "Episodes": {
+   "properties": {
+    "kind": {
+     "const": "episodes",
+     "default": "episodes",
+     "title": "Kind",
+     "type": "string"
+    },
+    "path": {
+     "enum": [
+      "hybrid",
+      "lexical_only",
+      "by_id"
+     ],
+     "title": "Path",
+     "type": "string"
+    },
+    "episodes": {
+     "items": {
+      "$ref": "#/$defs/Episode"
+     },
+     "title": "Episodes",
+     "type": "array"
+    }
+   },
+   "required": [
+    "path",
+    "episodes"
+   ],
+   "title": "Episodes",
+   "type": "object"
+  },
+  "EvidenceNote": {
+   "properties": {
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "note": {
+     "title": "Note",
+     "type": "string"
+    }
+   },
+   "required": [
+    "label",
+    "note"
+   ],
+   "title": "EvidenceNote",
+   "type": "object"
+  },
+  "ExportedCall": {
+   "properties": {
+    "purpose": {
+     "title": "Purpose",
+     "type": "string"
+    },
+    "prompt_version": {
+     "title": "Prompt Version",
+     "type": "string"
+    },
+    "provider": {
+     "title": "Provider",
+     "type": "string"
+    },
+    "requested_model": {
+     "title": "Requested Model",
+     "type": "string"
+    },
+    "actual_model": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Actual Model"
+    },
+    "outcome": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Outcome"
+    },
+    "input_tokens": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Input Tokens"
+    },
+    "output_tokens": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Output Tokens"
+    },
+    "duration_ms": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Duration Ms"
+    }
+   },
+   "required": [
+    "purpose",
+    "prompt_version",
+    "provider",
+    "requested_model",
+    "actual_model",
+    "outcome",
+    "input_tokens",
+    "output_tokens",
+    "duration_ms"
+   ],
+   "title": "ExportedCall",
+   "type": "object"
+  },
+  "ExportedDataset": {
+   "description": "With these values the same data can be loaded again.",
+   "properties": {
+    "code": {
+     "title": "Code",
+     "type": "string"
+    },
+    "version": {
+     "title": "Version",
+     "type": "integer"
+    },
+    "fingerprint": {
+     "title": "Fingerprint",
+     "type": "string"
+    },
+    "seed": {
+     "title": "Seed",
+     "type": "integer"
+    },
+    "clock": {
+     "format": "date-time",
+     "title": "Clock",
+     "type": "string"
+    }
+   },
+   "required": [
+    "code",
+    "version",
+    "fingerprint",
+    "seed",
+    "clock"
+   ],
+   "title": "ExportedDataset",
+   "type": "object"
+  },
+  "ExportedEvent": {
+   "properties": {
+    "seq": {
+     "title": "Seq",
+     "type": "integer"
+    },
+    "component": {
+     "title": "Component",
+     "type": "string"
+    },
+    "type": {
+     "title": "Type",
+     "type": "string"
+    },
+    "summary": {
+     "title": "Summary",
+     "type": "string"
+    },
+    "at": {
+     "format": "date-time",
+     "title": "At",
+     "type": "string"
+    }
+   },
+   "required": [
+    "seq",
+    "component",
+    "type",
+    "summary",
+    "at"
+   ],
+   "title": "ExportedEvent",
+   "type": "object"
+  },
+  "ExportedEvidence": {
+   "properties": {
+    "id": {
+     "format": "uuid",
+     "title": "Id",
+     "type": "string"
+    },
+    "number": {
+     "title": "Number",
+     "type": "integer"
+    },
+    "tool": {
+     "title": "Tool",
+     "type": "string"
+    },
+    "evidence_class": {
+     "title": "Evidence Class",
+     "type": "string"
+    },
+    "request": {
+     "additionalProperties": true,
+     "title": "Request",
+     "type": "object"
+    },
+    "result": {
+     "$ref": "#/$defs/ToolResult"
+    },
+    "dataset": {
+     "title": "Dataset",
+     "type": "string"
+    },
+    "fingerprint": {
+     "title": "Fingerprint",
+     "type": "string"
+    },
+    "duration_ms": {
+     "title": "Duration Ms",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "id",
+    "number",
+    "tool",
+    "evidence_class",
+    "request",
+    "result",
+    "dataset",
+    "fingerprint",
+    "duration_ms"
+   ],
+   "title": "ExportedEvidence",
+   "type": "object"
+  },
+  "ExportedIncident": {
+   "properties": {
+    "id": {
+     "format": "uuid",
+     "title": "Id",
+     "type": "string"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "description": {
+     "title": "Description",
+     "type": "string"
+    },
+    "service": {
+     "title": "Service",
+     "type": "string"
+    },
+    "environment": {
+     "title": "Environment",
+     "type": "string"
+    },
+    "window_start": {
+     "format": "date-time",
+     "title": "Window Start",
+     "type": "string"
+    },
+    "window_end": {
+     "format": "date-time",
+     "title": "Window End",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "title",
+    "description",
+    "service",
+    "environment",
+    "window_start",
+    "window_end"
+   ],
+   "title": "ExportedIncident",
+   "type": "object"
+  },
+  "ExportedReport": {
+   "properties": {
+    "version": {
+     "title": "Version",
+     "type": "integer"
+    },
+    "created_at": {
+     "format": "date-time",
+     "title": "Created At",
+     "type": "string"
+    },
+    "report": {
+     "$ref": "#/$defs/Report"
+    }
+   },
+   "required": [
+    "version",
+    "created_at",
+    "report"
+   ],
+   "title": "ExportedReport",
+   "type": "object"
+  },
+  "ExportedRun": {
+   "properties": {
+    "id": {
+     "format": "uuid",
+     "title": "Id",
+     "type": "string"
+    },
+    "kind": {
+     "title": "Kind",
+     "type": "string"
+    },
+    "status": {
+     "$ref": "#/$defs/RunStatus"
+    },
+    "stop_reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Stop Reason"
+    },
+    "diagnosis": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Diagnosis"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "recovery": {
+     "enum": [
+      "not_attempted",
+      "observed_improvement",
+      "no_improvement",
+      "unknown"
+     ],
+     "title": "Recovery",
+     "type": "string"
+    },
+    "settings": {
+     "$ref": "#/$defs/RunSettings"
+    },
+    "request_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Request Id"
+    },
+    "created_at": {
+     "format": "date-time",
+     "title": "Created At",
+     "type": "string"
+    },
+    "finished_at": {
+     "anyOf": [
+      {
+       "format": "date-time",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Finished At"
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "status",
+    "stop_reason",
+    "diagnosis",
+    "recovery",
+    "settings",
+    "request_id",
+    "created_at",
+    "finished_at"
+   ],
+   "title": "ExportedRun",
+   "type": "object"
+  },
+  "Gap": {
+   "properties": {
+    "start": {
+     "format": "date-time",
+     "title": "Start",
+     "type": "string"
+    },
+    "end": {
+     "format": "date-time",
+     "title": "End",
+     "type": "string"
+    },
+    "reason": {
+     "title": "Reason",
+     "type": "string"
+    }
+   },
+   "required": [
+    "start",
+    "end",
+    "reason"
+   ],
+   "title": "Gap",
+   "type": "object"
+  },
+  "Hypothesis": {
+   "properties": {
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "mechanism": {
+     "title": "Mechanism",
+     "type": "string"
+    },
+    "change_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Change Id"
+    },
+    "claims": {
+     "items": {
+      "$ref": "#/$defs/Claim"
+     },
+     "title": "Claims",
+     "type": "array"
+    },
+    "missing": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Missing",
+     "type": "array"
+    },
+    "confidence": {
+     "$ref": "#/$defs/Confidence"
+    },
+    "reasons": {
+     "description": "Which requirements for more confidence are not met.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Reasons",
+     "type": "array"
+    }
+   },
+   "required": [
+    "label",
+    "title",
+    "mechanism",
+    "change_id",
+    "claims",
+    "missing",
+    "confidence",
+    "reasons"
+   ],
+   "title": "Hypothesis",
+   "type": "object"
+  },
+  "LogGroup": {
+   "properties": {
+    "level": {
+     "title": "Level",
+     "type": "string"
+    },
+    "error_code": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Error Code"
+    },
+    "revision": {
+     "title": "Revision",
+     "type": "string"
+    },
+    "count": {
+     "title": "Count",
+     "type": "integer"
+    },
+    "first_at": {
+     "format": "date-time",
+     "title": "First At",
+     "type": "string"
+    },
+    "last_at": {
+     "format": "date-time",
+     "title": "Last At",
+     "type": "string"
+    },
+    "example_id": {
+     "title": "Example Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "level",
+    "error_code",
+    "revision",
+    "count",
+    "first_at",
+    "last_at",
+    "example_id"
+   ],
+   "title": "LogGroup",
+   "type": "object"
+  },
+  "LogRecord": {
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "at": {
+     "format": "date-time",
+     "title": "At",
+     "type": "string"
+    },
+    "ingested_at": {
+     "format": "date-time",
+     "title": "Ingested At",
+     "type": "string"
+    },
+    "level": {
+     "title": "Level",
+     "type": "string"
+    },
+    "error_code": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Error Code"
+    },
+    "revision": {
+     "title": "Revision",
+     "type": "string"
+    },
+    "message": {
+     "title": "Message",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "at",
+    "ingested_at",
+    "level",
+    "error_code",
+    "revision",
+    "message"
+   ],
+   "title": "LogRecord",
+   "type": "object"
+  },
+  "LogRecords": {
+   "properties": {
+    "kind": {
+     "const": "log_records",
+     "default": "log_records",
+     "title": "Kind",
+     "type": "string"
+    },
+    "total_matches": {
+     "description": "Counted over the full window before the limit.",
+     "title": "Total Matches",
+     "type": "integer"
+    },
+    "records": {
+     "items": {
+      "$ref": "#/$defs/LogRecord"
+     },
+     "title": "Records",
+     "type": "array"
+    }
+   },
+   "required": [
+    "total_matches",
+    "records"
+   ],
+   "title": "LogRecords",
+   "type": "object"
+  },
+  "LogSummary": {
+   "properties": {
+    "kind": {
+     "const": "log_summary",
+     "default": "log_summary",
+     "title": "Kind",
+     "type": "string"
+    },
+    "total": {
+     "title": "Total",
+     "type": "integer"
+    },
+    "groups": {
+     "items": {
+      "$ref": "#/$defs/LogGroup"
+     },
+     "title": "Groups",
+     "type": "array"
+    },
+    "late_records": {
+     "description": "Ingested more than 60 seconds after they happened.",
+     "title": "Late Records",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "total",
+    "groups",
+    "late_records"
+   ],
+   "title": "LogSummary",
+   "type": "object"
+  },
+  "Measured": {
+   "description": "One metric before the incident, during it, and after the simulated change.",
+   "properties": {
+    "metric": {
+     "title": "Metric",
+     "type": "string"
+    },
+    "unit": {
+     "title": "Unit",
+     "type": "string"
+    },
+    "before": {
+     "title": "Before",
+     "type": "number"
+    },
+    "during": {
+     "title": "During",
+     "type": "number"
+    },
+    "after": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "After"
+    }
+   },
+   "required": [
+    "metric",
+    "unit",
+    "before",
+    "during",
+    "after"
+   ],
+   "title": "Measured",
+   "type": "object"
+  },
+  "MetricSeries": {
+   "properties": {
+    "kind": {
+     "const": "metric_series",
+     "default": "metric_series",
+     "title": "Kind",
+     "type": "string"
+    },
+    "metric": {
+     "enum": [
+      "request_rate",
+      "error_rate",
+      "latency_p95",
+      "cpu_utilization",
+      "db_pool_in_use",
+      "db_pool_wait_p95"
+     ],
+     "title": "Metric",
+     "type": "string"
+    },
+    "unit": {
+     "title": "Unit",
+     "type": "string"
+    },
+    "points": {
+     "items": {
+      "$ref": "#/$defs/Point"
+     },
+     "title": "Points",
+     "type": "array"
+    }
+   },
+   "required": [
+    "metric",
+    "unit",
+    "points"
+   ],
+   "title": "MetricSeries",
+   "type": "object"
+  },
+  "ModelUsage": {
+   "properties": {
+    "calls": {
+     "title": "Calls",
+     "type": "integer"
+    },
+    "unknown_calls": {
+     "description": "Calls whose tokens the provider did not report.",
+     "title": "Unknown Calls",
+     "type": "integer"
+    },
+    "input_tokens": {
+     "title": "Input Tokens",
+     "type": "integer"
+    },
+    "output_tokens": {
+     "title": "Output Tokens",
+     "type": "integer"
+    },
+    "models": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Models",
+     "type": "array"
+    }
+   },
+   "required": [
+    "calls",
+    "unknown_calls",
+    "input_tokens",
+    "output_tokens",
+    "models"
+   ],
+   "title": "ModelUsage",
+   "type": "object"
+  },
+  "Passage": {
+   "description": "`text` is an exact copy of the named lines of this version of the runbook.",
+   "properties": {
+    "id": {
+     "format": "uuid",
+     "title": "Id",
+     "type": "string"
+    },
+    "document": {
+     "title": "Document",
+     "type": "string"
+    },
+    "version": {
+     "title": "Version",
+     "type": "integer"
+    },
+    "document_fingerprint": {
+     "title": "Document Fingerprint",
+     "type": "string"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "service": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Absent when the runbook applies to every service.",
+     "title": "Service"
+    },
+    "heading": {
+     "title": "Heading",
+     "type": "string"
+    },
+    "start_line": {
+     "title": "Start Line",
+     "type": "integer"
+    },
+    "end_line": {
+     "title": "End Line",
+     "type": "integer"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "document",
+    "version",
+    "document_fingerprint",
+    "title",
+    "service",
+    "heading",
+    "start_line",
+    "end_line",
+    "text"
+   ],
+   "title": "Passage",
+   "type": "object"
+  },
+  "PassageText": {
+   "properties": {
+    "kind": {
+     "const": "passage",
+     "default": "passage",
+     "title": "Kind",
+     "type": "string"
+    },
+    "passage": {
+     "$ref": "#/$defs/Passage"
+    }
+   },
+   "required": [
+    "passage"
+   ],
+   "title": "PassageText",
+   "type": "object"
+  },
+  "Passages": {
+   "properties": {
+    "kind": {
+     "const": "passages",
+     "default": "passages",
+     "title": "Kind",
+     "type": "string"
+    },
+    "path": {
+     "description": "The search that really ran. lexical_only means the models were missing.",
+     "enum": [
+      "hybrid",
+      "dense",
+      "lexical_only"
+     ],
+     "title": "Path",
+     "type": "string"
+    },
+    "index": {
+     "title": "Index",
+     "type": "string"
+    },
+    "embedding_model": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Embedding Model"
+    },
+    "reranking_model": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Reranking Model"
+    },
+    "passages": {
+     "items": {
+      "$ref": "#/$defs/Passage"
+     },
+     "title": "Passages",
+     "type": "array"
+    },
+    "candidates": {
+     "items": {
+      "$ref": "#/$defs/Candidate"
+     },
+     "title": "Candidates",
+     "type": "array"
+    }
+   },
+   "required": [
+    "path",
+    "index",
+    "embedding_model",
+    "reranking_model",
+    "passages",
+    "candidates"
+   ],
+   "title": "Passages",
+   "type": "object"
+  },
+  "Point": {
+   "properties": {
+    "at": {
+     "format": "date-time",
+     "title": "At",
+     "type": "string"
+    },
+    "value": {
+     "title": "Value",
+     "type": "number"
+    }
+   },
+   "required": [
+    "at",
+    "value"
+   ],
+   "title": "Point",
+   "type": "object"
+  },
+  "Prices": {
+   "description": "US dollars for one million tokens, as set in the configuration.",
+   "properties": {
+    "version": {
+     "title": "Version",
+     "type": "string"
+    },
+    "input": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "title": "Input"
+    },
+    "output": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "title": "Output"
+    }
+   },
+   "required": [
+    "version",
+    "input",
+    "output"
+   ],
+   "title": "Prices",
+   "type": "object"
+  },
+  "ProposalBody": {
+   "description": "What is approved. The digest covers every field, so any change needs a new approval.",
+   "properties": {
+    "schema_version": {
+     "const": "1",
+     "default": "1",
+     "title": "Schema Version",
+     "type": "string"
+    },
+    "action": {
+     "const": "restore_simulated_setting",
+     "default": "restore_simulated_setting",
+     "title": "Action",
+     "type": "string"
+    },
+    "environment": {
+     "const": "simulation",
+     "default": "simulation",
+     "title": "Environment",
+     "type": "string"
+    },
+    "service": {
+     "title": "Service",
+     "type": "string"
+    },
+    "setting": {
+     "title": "Setting",
+     "type": "string"
+    },
+    "change_id": {
+     "title": "Change Id",
+     "type": "string"
+    },
+    "current_value": {
+     "title": "Current Value",
+     "type": "string"
+    },
+    "new_value": {
+     "title": "New Value",
+     "type": "string"
+    },
+    "required_role": {
+     "const": "approver",
+     "default": "approver",
+     "title": "Required Role",
+     "type": "string"
+    },
+    "preconditions": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Preconditions",
+     "type": "array"
+    },
+    "expected_effect": {
+     "title": "Expected Effect",
+     "type": "string"
+    },
+    "risk": {
+     "title": "Risk",
+     "type": "string"
+    },
+    "rollback": {
+     "title": "Rollback",
+     "type": "string"
+    },
+    "verification": {
+     "title": "Verification",
+     "type": "string"
+    }
+   },
+   "required": [
+    "service",
+    "setting",
+    "change_id",
+    "current_value",
+    "new_value",
+    "preconditions",
+    "expected_effect",
+    "risk",
+    "rollback",
+    "verification"
+   ],
+   "title": "ProposalBody",
+   "type": "object"
+  },
+  "Recommendation": {
+   "properties": {
+    "action": {
+     "maxLength": 300,
+     "title": "Action",
+     "type": "string"
+    },
+    "reason": {
+     "maxLength": 400,
+     "title": "Reason",
+     "type": "string"
+    },
+    "evidence": {
+     "description": "Evidence labels such as E3.",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 5,
+     "title": "Evidence",
+     "type": "array"
+    },
+    "preconditions": {
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 5,
+     "title": "Preconditions",
+     "type": "array"
+    },
+    "risk": {
+     "maxLength": 300,
+     "title": "Risk",
+     "type": "string"
+    },
+    "rollback": {
+     "maxLength": 300,
+     "title": "Rollback",
+     "type": "string"
+    },
+    "verification": {
+     "maxLength": 300,
+     "title": "Verification",
+     "type": "string"
+    }
+   },
+   "required": [
+    "action",
+    "reason",
+    "evidence",
+    "preconditions",
+    "risk",
+    "rollback",
+    "verification"
+   ],
+   "title": "Recommendation",
+   "type": "object"
+  },
+  "Report": {
+   "properties": {
+    "schema_version": {
+     "const": "1",
+     "default": "1",
+     "title": "Schema Version",
+     "type": "string"
+    },
+    "stage": {
+     "default": "preliminary",
+     "enum": [
+      "preliminary",
+      "final"
+     ],
+     "title": "Stage",
+     "type": "string"
+    },
+    "synthetic": {
+     "default": true,
+     "title": "Synthetic",
+     "type": "boolean"
+    },
+    "service": {
+     "title": "Service",
+     "type": "string"
+    },
+    "window_start": {
+     "format": "date-time",
+     "title": "Window Start",
+     "type": "string"
+    },
+    "window_end": {
+     "format": "date-time",
+     "title": "Window End",
+     "type": "string"
+    },
+    "reported": {
+     "title": "Reported",
+     "type": "string"
+    },
+    "profile": {
+     "title": "Profile",
+     "type": "string"
+    },
+    "diagnosis": {
+     "$ref": "#/$defs/Diagnosis"
+    },
+    "confidence": {
+     "$ref": "#/$defs/Confidence"
+    },
+    "summary": {
+     "title": "Summary",
+     "type": "string"
+    },
+    "impact": {
+     "items": {
+      "$ref": "#/$defs/Claim"
+     },
+     "title": "Impact",
+     "type": "array"
+    },
+    "hypotheses": {
+     "items": {
+      "$ref": "#/$defs/Hypothesis"
+     },
+     "title": "Hypotheses",
+     "type": "array"
+    },
+    "gaps": {
+     "items": {
+      "$ref": "#/$defs/EvidenceNote"
+     },
+     "title": "Gaps",
+     "type": "array"
+    },
+    "recommendations": {
+     "items": {
+      "$ref": "#/$defs/Recommendation"
+     },
+     "title": "Recommendations",
+     "type": "array"
+    },
+    "warnings": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Warnings",
+     "type": "array"
+    },
+    "rounds": {
+     "title": "Rounds",
+     "type": "integer"
+    },
+    "usage": {
+     "$ref": "#/$defs/ModelUsage"
+    },
+    "limitations": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Limitations",
+     "type": "array"
+    },
+    "timeline": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/TimelineEntry"
+     },
+     "title": "Timeline",
+     "type": "array"
+    },
+    "action": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ActionResult"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "recovery": {
+     "default": "not_attempted",
+     "enum": [
+      "not_attempted",
+      "observed_improvement",
+      "no_improvement",
+      "unknown"
+     ],
+     "title": "Recovery",
+     "type": "string"
+    }
+   },
+   "required": [
+    "service",
+    "window_start",
+    "window_end",
+    "reported",
+    "profile",
+    "diagnosis",
+    "confidence",
+    "summary",
+    "impact",
+    "hypotheses",
+    "gaps",
+    "recommendations",
+    "warnings",
+    "rounds",
+    "usage",
+    "limitations"
+   ],
+   "title": "Report",
+   "type": "object"
+  },
+  "ResultStatus": {
+   "enum": [
+    "ok",
+    "empty",
+    "unavailable",
+    "error"
+   ],
+   "title": "ResultStatus",
+   "type": "string"
+  },
+  "RunSettings": {
+   "description": "What was asked for. The evidence shows which search really ran.",
+   "properties": {
+    "profile": {
+     "default": "roles",
+     "enum": [
+      "roles",
+      "single"
+     ],
+     "title": "Profile",
+     "type": "string"
+    },
+    "memory": {
+     "default": true,
+     "title": "Memory",
+     "type": "boolean"
+    },
+    "search_mode": {
+     "default": "hybrid",
+     "enum": [
+      "hybrid",
+      "dense"
+     ],
+     "title": "Search Mode",
+     "type": "string"
+    },
+    "rerank": {
+     "default": true,
+     "title": "Rerank",
+     "type": "boolean"
+    }
+   },
+   "title": "RunSettings",
+   "type": "object"
+  },
+  "RunStatus": {
+   "enum": [
+    "queued",
+    "running",
+    "waiting_approval",
+    "completed",
+    "partial",
+    "failed",
+    "cancelled"
+   ],
+   "title": "RunStatus",
+   "type": "string"
+  },
+  "TimelineEntry": {
+   "properties": {
+    "at": {
+     "format": "date-time",
+     "title": "At",
+     "type": "string"
+    },
+    "event": {
+     "title": "Event",
+     "type": "string"
+    },
+    "evidence": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Evidence"
+    }
+   },
+   "required": [
+    "at",
+    "event",
+    "evidence"
+   ],
+   "title": "TimelineEntry",
+   "type": "object"
+  },
+  "Timing": {
+   "description": "Seconds. Waiting for a person is not counted as work.",
+   "properties": {
+    "queued": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Queued"
+    },
+    "waiting_for_approval": {
+     "title": "Waiting For Approval",
+     "type": "number"
+    },
+    "working": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Working"
+    },
+    "total": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Total"
+    }
+   },
+   "required": [
+    "queued",
+    "waiting_for_approval",
+    "working",
+    "total"
+   ],
+   "title": "Timing",
+   "type": "object"
+  },
+  "ToolResult": {
+   "properties": {
+    "schema_version": {
+     "const": "1",
+     "default": "1",
+     "title": "Schema Version",
+     "type": "string"
+    },
+    "status": {
+     "$ref": "#/$defs/ResultStatus"
+    },
+    "data": {
+     "anyOf": [
+      {
+       "discriminator": {
+        "mapping": {
+         "change_diff": "#/$defs/ChangeDiff",
+         "changes": "#/$defs/Changes",
+         "comparison": "#/$defs/Comparison",
+         "episodes": "#/$defs/Episodes",
+         "log_records": "#/$defs/LogRecords",
+         "log_summary": "#/$defs/LogSummary",
+         "metric_series": "#/$defs/MetricSeries",
+         "passage": "#/$defs/PassageText",
+         "passages": "#/$defs/Passages"
+        },
+        "propertyName": "kind"
+       },
+       "oneOf": [
+        {
+         "$ref": "#/$defs/LogSummary"
+        },
+        {
+         "$ref": "#/$defs/LogRecords"
+        },
+        {
+         "$ref": "#/$defs/MetricSeries"
+        },
+        {
+         "$ref": "#/$defs/Comparison"
+        },
+        {
+         "$ref": "#/$defs/Changes"
+        },
+        {
+         "$ref": "#/$defs/ChangeDiff"
+        },
+        {
+         "$ref": "#/$defs/Passages"
+        },
+        {
+         "$ref": "#/$defs/PassageText"
+        },
+        {
+         "$ref": "#/$defs/Episodes"
+        }
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Data"
+    },
+    "gaps": {
+     "default": [],
+     "description": "Times inside the window with no recording.",
+     "items": {
+      "$ref": "#/$defs/Gap"
+     },
+     "title": "Gaps",
+     "type": "array"
+    },
+    "source_ids": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Source Ids",
+     "type": "array"
+    },
+    "truncated": {
+     "default": false,
+     "title": "Truncated",
+     "type": "boolean"
+    },
+    "next_cursor": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Next Cursor"
+    },
+    "notes": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Notes",
+     "type": "array"
+    },
+    "error_code": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Error Code"
+    }
+   },
+   "required": [
+    "status"
+   ],
+   "title": "ToolResult",
+   "type": "object"
+  },
+  "WindowStatistics": {
+   "properties": {
+    "samples": {
+     "title": "Samples",
+     "type": "integer"
+    },
+    "minimum": {
+     "title": "Minimum",
+     "type": "number"
+    },
+    "maximum": {
+     "title": "Maximum",
+     "type": "number"
+    },
+    "median": {
+     "title": "Median",
+     "type": "number"
+    },
+    "mean": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Absent for percentiles, which cannot be averaged.",
+     "title": "Mean"
+    }
+   },
+   "required": [
+    "samples",
+    "minimum",
+    "maximum",
+    "median",
+    "mean"
+   ],
+   "title": "WindowStatistics",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "schema_version": {
+   "const": "1",
+   "default": "1",
+   "title": "Schema Version",
+   "type": "string"
+  },
+  "app_version": {
+   "title": "App Version",
+   "type": "string"
+  },
+  "synthetic": {
+   "default": true,
+   "title": "Synthetic",
+   "type": "boolean"
+  },
+  "run": {
+   "$ref": "#/$defs/ExportedRun"
+  },
+  "incident": {
+   "$ref": "#/$defs/ExportedIncident"
+  },
+  "dataset": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/ExportedDataset"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "timing": {
+   "$ref": "#/$defs/Timing"
+  },
+  "prices": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Prices"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "cost_usd": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "Null when a price or a token count is unknown.",
+   "title": "Cost Usd"
+  },
+  "events": {
+   "items": {
+    "$ref": "#/$defs/ExportedEvent"
+   },
+   "title": "Events",
+   "type": "array"
+  },
+  "evidence": {
+   "items": {
+    "$ref": "#/$defs/ExportedEvidence"
+   },
+   "title": "Evidence",
+   "type": "array"
+  },
+  "model_calls": {
+   "items": {
+    "$ref": "#/$defs/ExportedCall"
+   },
+   "title": "Model Calls",
+   "type": "array"
+  },
+  "reports": {
+   "items": {
+    "$ref": "#/$defs/ExportedReport"
+   },
+   "title": "Reports",
+   "type": "array"
+  },
+  "proposal": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/ActionRecord"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ },
+ "required": [
+  "app_version",
+  "run",
+  "incident",
+  "dataset",
+  "timing",
+  "prices",
+  "cost_usd",
+  "events",
+  "evidence",
+  "model_calls",
+  "reports",
+  "proposal"
+ ],
+ "title": "RunExport",
+ "type": "object"
+}
