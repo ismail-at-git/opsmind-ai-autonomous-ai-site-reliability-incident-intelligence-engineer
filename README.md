@@ -19,20 +19,20 @@ OpsMind AI is an operator console for investigating service incidents. It gather
 
 ## How accurate is it?
 
-Measured on 2026-12-29 with the free model `gemini-3.5-flash-lite`, on synthetic incidents whose real cause is known:
+Measured on 2026-12-29 and 2026-12-30 with the free model `gemini-3.5-flash-lite`, on synthetic incidents whose real cause is known:
 
 | Version | Incidents | Runs | Correct | Unsure | Confidently wrong | Unfinished |
 |---|---|---|---|---|---|---|
 | First | 9 unseen | 9 | 7 | 1 | 1 | 0 |
 | Second | 10 unseen | 10 | 3 | 1 | 1 | 5 |
-| **Current** | 8 unseen | 8 | **8** | 0 | 0 | 0 |
-| **Current** | 17 known | 17 | **15** | 1 | 1 | 0 |
+| **Current** | 8 unseen | 24 | **23** | 1 | 0 | 0 |
+| **Current** | 22 known | 22 | **20** | 1 | 1 | 0 |
 
-"Unseen" means that the incidents were written before that version ran on them. "Known" ones were already used to improve the app. Each version was improved with the mistakes of the one before. The test of the current version stopped at the free limit of the AI, after 25 of 46 planned runs. The [full report](evaluation/results/gemini-3.5-flash-lite.final.md) lists every incident.
+"Unseen" means that the incidents were written before that version ran on them. "Known" ones were already used to improve the app. Each version was improved with the mistakes of the one before. The test of the current version was stopped once by the free limit of the AI, after 25 runs, and then finished all 46 planned runs. The [full report](evaluation/results/gemini-3.5-flash-lite.final.md) lists every incident.
 
 Read these numbers with care:
 
-- **They are few.** Even without a mistake in 8 runs, the real share of correct answers could be as low as about 70%.
+- **They are few.** Even without a mistake in the 24 unseen runs, the real share of correct answers could be as low as about 80%.
 - **They are synthetic.** They say nothing certain about real incidents, which are messier.
 - **The free AI service is often overloaded.** It refused more than half of the requests during the test. The app tries again, so a run usually takes 1 to 4 minutes.
 - **It can be confidently wrong.** The current version once blamed a deployment although monitoring data was missing and the cause could not be known. That is why a person approves every change.
